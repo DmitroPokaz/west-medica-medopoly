@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>West Medica Medopoly</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f0f6fb;
+text-align:center;
+}
+
+h1{
+color:#0b6cb8;
+}
+
+button{
+padding:12px 20px;
+margin:10px;
+font-size:16px;
+border:none;
+background:#0b6cb8;
+color:white;
+border-radius:6px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:20px auto;
+width:400px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🧬 WEST MEDICA MEDOPOLY</h1>
+
+<div class="card">
+
+<p id="player">Игрок 1</p>
+<p id="money">Деньги: 150000 €</p>
+<p id="pos">Позиция: START</p>
+
+</div>
+
+<button onclick="roll()">🎲 Бросить кубик</button>
+
+<script>
+
+let money=150000
+
+const board=[
+"START",
+"НИИ Склифосовского",
+"Карточка Рынок",
+"ГКБ №52",
+"Налог",
+"Сервисный центр",
+"Инвитро",
+"Регулятор",
+"Гемотест",
+"KDL",
+"LIS интеграция",
+"НМИЦ Кардиологии",
+"Карточка рынок",
+"НМИЦ эндокринологии",
+"НМИЦ Блохина"
+]
+
+let pos=0
+
+function roll(){
+
+let dice=Math.floor(Math.random()*6)+1
+
+pos=(pos+dice)%board.length
+
+document.getElementById("pos").innerText="Позиция: "+board[pos]
+
+if(pos==0){
+
+money+=20000
+
+}
+
+document.getElementById("money").innerText="Деньги: "+money+" €"
+
+}
+
+</script>
+
+</body>
+</html>
